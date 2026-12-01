@@ -15,7 +15,7 @@
 
 | Project | Path | Description |
 | --- | --- | --- |
-| React Demo | `react-demo/` | A React 19 + Vite starter application demonstrating component composition, `useState` state updates, and Hot Module Replacement (HMR). |
+| React Demo | `react-demo/` | A React 19 + Vite application demonstrating reusable components, props, controlled inputs, interactive checklist state updates with `useState`, and Hot Module Replacement (HMR). |
 
 ## Repository Structure
 
