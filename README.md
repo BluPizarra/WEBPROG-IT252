@@ -16,12 +16,14 @@
 | Project | Path | Description |
 | --- | --- | --- |
 | React Demo | `react-demo/` | A React 19 + Vite application demonstrating reusable components, props, controlled inputs, interactive checklist state updates with `useState`, and Hot Module Replacement (HMR). |
+| Shadecoded | `shadecoded/` | Cross-brand foundation shade matcher rebuilt from the USERDES prototype using React 19, Vite, and Tailwind CSS v4 with modular components, props, lifted state, and interactive tools. |
 
 ## Repository Structure
 
 ```text
 WEBPROG-IT252/
 ├── react-demo/    # React + Vite frontend project
+├── shadecoded/    # Shadecoded USERDES rebuild in React + Vite + Tailwind CSS
 └── README.md      # Repository documentation
 ```
 
@@ -30,6 +32,7 @@ WEBPROG-IT252/
 - **HTML5 & CSS3**: Semantic document structure, custom styling, and responsive layout design
 - **JavaScript (ES6+)**: Interactive logic, state updates, and modern module syntax
 - **React & Vite**: Component-based UI architecture with fast local development and bundling
+- **Tailwind CSS**: Utility-first responsive styling powered by `@tailwindcss/vite`
 
 ## Getting Started
 
@@ -37,11 +40,11 @@ WEBPROG-IT252/
    ```bash
    git clone https://github.com/BluPizarra/WEBPROG-IT252.git
    ```
-2. Navigate into a project folder (for example, `react-demo`):
+2. Navigate into a project folder (for example, `shadecoded`):
    ```bash
-   cd WEBPROG-IT252/react-demo
+   cd WEBPROG-IT252/shadecoded
    ```
-3. Install dependencies (if needed) and start the development server:
+3. Install dependencies and start the development server:
    ```bash
    npm install
    npm run dev
