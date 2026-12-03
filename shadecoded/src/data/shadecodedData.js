@@ -52,9 +52,10 @@ export const BRANDS = [
 export const SKIN_TYPES = [
   { key: "Dry", finish: "Hydrating / Luminous Finish", example: "NARS Light Reflecting" },
   { key: "Normal", finish: "Natural / Skin-like Finish", example: "L'Oréal True Match" },
-  { key: "Combination", finish: "Natural to Soft-Matte Finish", example: "Fenty Pro Filt'r" },
+  { key: "Combination", finish: "Satin / Demi-matte Finish", example: "MAC Studio Fix" },
   { key: "Oily", finish: "Matte / Oil-Control Finish", example: "Maybelline Fit Me Matte + Poreless" },
   { key: "Acne-prone", finish: "Lightweight + Non-comedogenic", example: "Maybelline Fit Me" },
+  { key: "Sensitive", finish: "Fragrance-free / Calming Finish", example: "Maybelline Fit Me" },
 ];
 
 export const BRAND_PRODUCTS = {
@@ -231,6 +232,39 @@ export const FAQ_ITEMS = [
     question: "What should I do if my skin changes through the year?",
     answer:
       "Run the matcher again when your depth or undertone shifts, especially after seasonal sun exposure. Save the closest result for each season rather than forcing one shade year-round.",
+  },
+];
+
+export const FEATURED_STORIES = [
+  {
+    id: "featured-undertone",
+    badge: "Featured story",
+    title: "Warm, cool, or neutral? Read the clues.",
+    description:
+      "A practical guide to noticing the subtle skin signals that make undertone matching intuitive and reliable.",
+    cta: "Read full guide",
+    href: "https://axiologybeauty.com/blogs/our-blog/how-to-find-your-skin-undertone",
+    gradient: "linear-gradient(135deg, #4A3A44, #984B40)",
+  },
+  {
+    id: "featured-finish",
+    badge: "Formula breakdown",
+    title: "Matte, satin, or dewy: what lasts on you?",
+    description:
+      "Finish is more than aesthetics. Learn how your skin type, wear time, and texture interact under active heat.",
+    cta: "Explore routines",
+    href: "https://colorsqueen.com/blogs/beauty/dewy-makeup-vs-matte-makeup-guide",
+    gradient: "linear-gradient(135deg, #755B22, #4A3A44)",
+  },
+  {
+    id: "featured-daylight",
+    badge: "Testing ritual",
+    title: "The five-minute daylight check.",
+    description:
+      "Use one simple window test to determine whether a foundation still looks harmonious beyond shop lighting.",
+    cta: "Check your formula",
+    href: "https://www.clinique.com.au/skin-school-blog/5-skin-loving-ingredients-to-look-for-in-foundation",
+    gradient: "linear-gradient(135deg, #1A1A1A, #984B40)",
   },
 ];
 

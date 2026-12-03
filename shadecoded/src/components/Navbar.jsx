@@ -17,7 +17,7 @@ export default function Navbar({ isDark, onToggleDark, onOpenScan, scanTriggerRe
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--lighting-bg)_88%,transparent)] backdrop-blur-[10px]">
+    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--lighting-bg)_90%,transparent)] backdrop-blur-[12px]">
       <nav
         aria-label="Primary"
         className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-3.5 sm:px-7"
@@ -25,18 +25,18 @@ export default function Navbar({ isDark, onToggleDark, onOpenScan, scanTriggerRe
         <a
           href="#home"
           aria-label="Shadecoded home"
-          className="inline-flex min-h-[44px] items-center gap-3 font-[var(--font-serif)] text-[1.25rem] font-semibold text-[var(--lighting-ink)] no-underline transition-colors hover:text-[var(--rose)]"
+          className="inline-flex min-h-[44px] items-center gap-3 font-[var(--font-serif)] text-[1.3rem] font-bold text-[var(--lighting-ink)] no-underline transition-colors hover:text-[var(--rose)]"
         >
           <span className="reference-dots" aria-hidden="true" />
           <span>Shadecoded</span>
         </a>
 
-        <ul className="m-0 hidden list-none items-center gap-6 p-0 text-[0.92rem] lg:flex">
+        <ul className="m-0 hidden list-none items-center gap-6 p-0 text-[0.92rem] font-medium lg:flex">
           {navItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="inline-flex min-h-[44px] items-center text-[var(--lighting-ink)]/80 no-underline transition-opacity hover:text-[var(--lighting-ink)] hover:opacity-100"
+                className="inline-flex min-h-[44px] items-center text-[var(--lighting-ink-soft)] no-underline transition-colors hover:text-[var(--lighting-ink)]"
               >
                 {item.label}
               </a>
@@ -44,7 +44,7 @@ export default function Navbar({ isDark, onToggleDark, onOpenScan, scanTriggerRe
           ))}
         </ul>
 
-        <div className="flex items-center gap-2.5 sm:gap-3.5">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={onToggleDark}
@@ -62,9 +62,20 @@ export default function Navbar({ isDark, onToggleDark, onOpenScan, scanTriggerRe
             ref={scanTriggerRef}
             type="button"
             onClick={onOpenScan}
-            className="hidden min-h-[44px] items-center rounded-full border border-[var(--lighting-ink)] bg-transparent px-4 py-2 text-[0.85rem] font-semibold text-[var(--lighting-ink)] transition-colors hover:border-[var(--rose)] hover:text-[var(--rose)] sm:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 rounded-full bg-[var(--rose)] px-4 py-2 text-[0.85rem] font-semibold text-[#FBF9F5] shadow-sm transition-colors hover:bg-[var(--rose-hover)] sm:inline-flex"
           >
-            Scan my skin
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-4 w-4 fill-none stroke-current"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <span>Scan my skin</span>
           </button>
 
           <button
@@ -107,7 +118,7 @@ export default function Navbar({ isDark, onToggleDark, onOpenScan, scanTriggerRe
                 closeMenu();
                 onOpenScan();
               }}
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[var(--lighting-ink)] bg-transparent px-4 py-2.5 text-[0.88rem] font-semibold text-[var(--lighting-ink)]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[var(--rose)] px-4 py-2.5 text-[0.88rem] font-semibold text-[#FBF9F5]"
             >
               Scan my skin
             </button>

@@ -7,7 +7,7 @@ function RoutineStepButton({ stepNumber, name, isActive, isLast, onToggle }) {
       type="button"
       onClick={onToggle}
       aria-pressed={isActive}
-      className={`relative min-h-[116px] flex-[0_0_150px] border border-[var(--line)] bg-[var(--lighting-card)] px-3 py-5 text-center transition-opacity ${
+      className={`relative min-h-[116px] flex-[0_0_150px] border border-[var(--line)] bg-[var(--lighting-card)] px-3 py-5 text-center transition-opacity first:rounded-l-xl last:rounded-r-xl ${
         !isLast ? "border-r-0" : ""
       } ${isActive ? "opacity-100" : "opacity-40"}`}
     >
@@ -56,17 +56,18 @@ export default function RoutineBuilder() {
   const activeSteps = currentStyle.steps.filter((stepName) => !disabledSteps[stepName]);
 
   return (
-    <section id="routine" className="dotfield border-t border-[var(--line)] py-14 sm:py-18">
+    <section id="routine" className="border-b border-[var(--line)] py-14 sm:py-18">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-7">
-        <div className="mb-10 max-w-[640px]">
-          <p className="font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.035em] text-[var(--rose)]">
+        <div className="mb-8 max-w-[680px]">
+          <span className="inline-block rounded-full bg-[var(--rose-subtle)] px-3 py-1 font-[var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.03em] text-[var(--rose)]">
             Step 03: Build the routine
-          </p>
-          <h2 className="mt-2.5 font-[var(--font-serif)] text-[clamp(1.7rem,3vw,2.4rem)] font-semibold">
+          </span>
+          <h2 className="mt-2.5 font-[var(--font-serif)] text-[clamp(1.7rem,3vw,2.4rem)] font-bold">
             Pick a look, get the product order.
           </h2>
           <p className="mt-3 leading-relaxed text-[var(--lighting-ink-soft)]">
-            Choose a makeup style and the routine below reorders to match it. Tap any step to drop it from your stack.
+            Choose a makeup style and the routine below reorders to match it. Tap any step to toggle or drop it from
+            your stack.
           </p>
         </div>
 
@@ -79,10 +80,10 @@ export default function RoutineBuilder() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => handleStyleSelect(style.key)}
-                className={`min-h-[44px] rounded-full border px-4 py-2 text-[0.86rem] transition-colors ${
+                className={`min-h-[44px] rounded-full border px-4.5 py-2 text-[0.86rem] font-medium transition-all ${
                   isSelected
-                    ? "border-[var(--lighting-ink)] bg-[var(--lighting-ink)] text-[var(--lighting-bg)]"
-                    : "border-[var(--line)] bg-[var(--lighting-bg)] text-[var(--lighting-ink)] hover:border-[var(--rose)]"
+                    ? "border-[var(--lighting-ink)] bg-[var(--lighting-ink)] text-[var(--lighting-bg)] shadow-sm"
+                    : "border-[var(--line)] bg-[var(--lighting-bg)] text-[var(--lighting-ink)] hover:-translate-y-0.5 hover:border-[var(--rose)] hover:text-[var(--rose)]"
                 }`}
               >
                 {style.label}
@@ -91,7 +92,11 @@ export default function RoutineBuilder() {
           })}
         </div>
 
-        <div className="mt-1.5 flex overflow-x-auto pb-2" role="group" aria-label={`${currentStyle.label} routine steps`}>
+        <div
+          className="mt-1.5 flex overflow-x-auto pb-2"
+          role="group"
+          aria-label={`${currentStyle.label} routine steps`}
+        >
           {currentStyle.steps.map((stepName, index) => (
             <RoutineStepButton
               key={`${currentStyle.key}-${stepName}`}
@@ -104,11 +109,25 @@ export default function RoutineBuilder() {
           ))}
         </div>
 
-        <p className="mt-5 text-[0.86rem] text-[var(--lighting-ink-soft)]">
-          {activeSteps.length > 0
-            ? `${currentStyle.label} stack: ${activeSteps.join(" → ")}`
-            : "All steps removed. Tap any step above to add it back to your stack."}
-        </p>
+        <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-4">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="mt-0.5 h-5 w-5 flex-none fill-none stroke-[var(--rose)]"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          <p className="m-0 text-[0.88rem] font-medium leading-relaxed text-[var(--lighting-ink)]">
+            {activeSteps.length > 0
+              ? `${currentStyle.label} stack: ${activeSteps.join(" → ")}`
+              : "All steps removed. Tap any step above to add it back to your stack."}
+          </p>
+        </div>
       </div>
     </section>
   );

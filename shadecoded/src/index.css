@@ -6,17 +6,19 @@
   --line: #eae5dd;
   --ink: #1a1a1a;
   --ink-soft: #5b5650;
-  /* Deepened text/CTA rose (#984B40) meets WCAG AA 4.5:1 on both parchment and card surfaces */
+  /* Deepened text/CTA rose (#984B40) meets WCAG AA 4.5:1 on parchment, card, and subtle rose surfaces */
   --rose: #984b40;
+  --rose-hover: #833f35;
   --rose-fill: #b3665b;
   --rose-soft: #e3c6be;
+  --rose-subtle: #f8ebe8;
   --plum: #4a3a44;
   --plum-soft: #7a6470;
   --gold: #755b22;
   --gold-fill: #b79a5b;
   --gold-soft: #e8dec9;
   --ok-dot: #4b724b;
-  --shadow-card: 0 1px 0 rgba(26, 26, 26, 0.06);
+  --shadow-card: 0 2px 10px rgba(26, 26, 26, 0.05);
   --lighting-bg: var(--paper);
   --lighting-card: var(--card);
   --lighting-ink: var(--ink);
@@ -30,15 +32,17 @@ body.dark-lighting {
   --ink: #f7f2ed;
   --ink-soft: #c8bbc2;
   --rose: #d8897a;
+  --rose-hover: #e39c8f;
   --rose-fill: #d8897a;
   --rose-soft: #5a3941;
+  --rose-subtle: #2d1d22;
   --plum: #d6b9c7;
   --plum-soft: #a98d9b;
   --gold: #e6bf6b;
   --gold-fill: #b79a5b;
   --gold-soft: #3a3022;
   --ok-dot: #86b386;
-  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.28), 0 10px 24px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
   --lighting-bg: #171316;
   --lighting-card: #282126;
   --lighting-ink: #f7f2ed;
@@ -73,7 +77,7 @@ body.dark-lighting {
   h2,
   h3 {
     font-family: var(--font-serif);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   a[href],
@@ -99,7 +103,7 @@ body.dark-lighting {
 }
 
 .dotfield {
-  background-image: radial-gradient(var(--line) 1.6px, transparent 1.6px);
+  background-image: radial-gradient(var(--line) 1.5px, transparent 1.5px);
   background-size: 26px 26px;
 }
 

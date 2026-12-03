@@ -14,8 +14,8 @@ import {
 const STEPS = [
   { step: 1, title: "Your tone", subtitle: "Skin tone & undertone" },
   { step: 2, title: "Your skin", subtitle: "Type & finish" },
-  { step: 3, title: "What you use now", subtitle: "Current brand & shade" },
-  { step: 4, title: "Your matches", subtitle: "Every brand, matched" },
+  { step: 3, title: "Current product", subtitle: "Brand & shade" },
+  { step: 4, title: "Your matches", subtitle: "Cross-brand results" },
 ];
 
 function ChipButton({ label, isSelected, onClick }) {
@@ -24,10 +24,10 @@ function ChipButton({ label, isSelected, onClick }) {
       type="button"
       onClick={onClick}
       aria-pressed={isSelected}
-      className={`min-h-[44px] rounded-full border px-4 py-2 text-[0.86rem] transition-colors ${
+      className={`min-h-[44px] rounded-full border px-4.5 py-2 text-[0.88rem] font-medium transition-all ${
         isSelected
-          ? "border-[var(--lighting-ink)] bg-[var(--lighting-ink)] text-[var(--lighting-bg)]"
-          : "border-[var(--line)] bg-[var(--lighting-bg)] text-[var(--lighting-ink)] hover:border-[var(--rose)]"
+          ? "border-[var(--lighting-ink)] bg-[var(--lighting-ink)] text-[var(--lighting-bg)] shadow-sm"
+          : "border-[var(--line)] bg-[var(--lighting-bg)] text-[var(--lighting-ink)] hover:-translate-y-0.5 hover:border-[var(--rose)] hover:text-[var(--rose)]"
       }`}
     >
       {label}
@@ -37,31 +37,39 @@ function ChipButton({ label, isSelected, onClick }) {
 
 function BrandMatchCard({ brand, row }) {
   return (
-    <div className="flex flex-col gap-2 rounded border border-[var(--line)] bg-[var(--lighting-bg)] p-4">
+    <div className="flex flex-col gap-2 rounded-xl border border-[var(--line)] bg-[var(--lighting-bg)] p-4 shadow-[var(--shadow-card)]">
       <img
         src={brand.image}
         alt={`${brand.label} foundation product`}
         width={300}
         height={150}
         loading="lazy"
-        className="h-[150px] w-full rounded-[3px] border border-[var(--line)] bg-[var(--lighting-card)] object-cover"
+        className="h-[150px] w-full rounded-lg border border-[var(--line)] bg-[var(--lighting-card)] object-cover"
       />
-      <div
-        className="h-[34px] w-[34px] rounded-full border border-[var(--line)]"
-        style={{ backgroundColor: swatchColor(row.tone, row.undertone) }}
-        aria-hidden="true"
-      />
-      <span className="text-[0.72rem] uppercase tracking-[0.015em] text-[var(--lighting-ink-soft)]">
-        {brand.label}
-      </span>
-      <span className="font-[var(--font-mono)] text-[0.92rem] font-semibold text-[var(--lighting-ink)]">
+      <div className="mt-1 flex items-center gap-2.5">
+        <div
+          className="h-[30px] w-[30px] flex-none rounded-full border border-[var(--line)]"
+          style={{ backgroundColor: swatchColor(row.tone, row.undertone) }}
+          aria-hidden="true"
+        />
+        <span className="text-[0.72rem] font-semibold uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+          {brand.label}
+        </span>
+      </div>
+      <span className="font-[var(--font-mono)] text-[0.95rem] font-semibold text-[var(--lighting-ink)]">
         {row[brand.key]}
       </span>
     </div>
   );
 }
 
-export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep, onStepChange }) {
+export default function ShadeMatcher({
+  matcherState,
+  onUpdateMatcher,
+  activeStep,
+  onStepChange,
+  onOpenCompare,
+}) {
   const [stepError, setStepError] = useState("");
   const { tone, undertone, skinType, ownsMakeup, currentBrand, currentProduct, currentShade } = matcherState;
 
@@ -113,15 +121,16 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
 
   const matchedRow = tone && undertone ? findRow(tone, undertone) : null;
   const matchedSkin = SKIN_TYPES.find((s) => s.key === skinType);
+  const progressPercent = (activeStep / STEPS.length) * 100;
 
   return (
-    <section id="matcher" className="border-t border-[var(--line)] py-14 sm:py-18">
+    <section id="matcher" className="border-b border-[var(--line)] py-14 sm:py-18">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-7">
-        <div className="mb-10 max-w-[640px]">
-          <p className="font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.035em] text-[var(--rose)]">
+        <div className="mb-8 max-w-[680px]">
+          <span className="inline-block rounded-full bg-[var(--rose-subtle)] px-3 py-1 font-[var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.03em] text-[var(--rose)]">
             Step 01: Guided match
-          </p>
-          <h2 className="mt-2.5 font-[var(--font-serif)] text-[clamp(1.7rem,3vw,2.4rem)] font-semibold">
+          </span>
+          <h2 className="mt-2.5 font-[var(--font-serif)] text-[clamp(1.7rem,3vw,2.4rem)] font-bold">
             Find your shade in four steps.
           </h2>
           <p className="mt-3 leading-relaxed text-[var(--lighting-ink-soft)]">
@@ -130,11 +139,18 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
           </p>
         </div>
 
-        <div className="grid grid-cols-1 overflow-hidden rounded border border-[var(--line)] bg-[var(--lighting-card)] shadow-[var(--shadow-card)] md:grid-cols-[230px_1fr]">
+        <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--lighting-bg)] shadow-[var(--shadow-card)]">
+          <div className="h-1.5 w-full bg-[var(--line)]" aria-hidden="true">
+            <div
+              className="h-full bg-[var(--rose)] transition-[width] duration-300"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+
           <div
             role="tablist"
             aria-label="Matcher steps"
-            className="flex overflow-x-auto border-b border-[var(--line)] bg-[var(--lighting-card)] p-3 md:flex-col md:border-b-0 md:border-r md:px-0 md:py-6"
+            className="grid grid-cols-2 gap-2 border-b border-[var(--line)] bg-[var(--lighting-card)] p-2.5 lg:grid-cols-4"
           >
             {STEPS.map((item) => {
               const isActive = activeStep === item.step;
@@ -147,36 +163,38 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                   aria-selected={isActive}
                   disabled={!isReachable}
                   onClick={() => isReachable && handleGoToStep(item.step)}
-                  className={`flex min-h-[44px] shrink-0 items-start gap-3 px-4 py-3 text-left transition-opacity md:w-full md:px-5 md:py-4 ${
+                  className={`flex min-h-[52px] items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
                     isActive
-                      ? "opacity-100"
+                      ? "border-[var(--line)] bg-[var(--lighting-bg)] shadow-xs"
                       : isReachable
-                        ? "opacity-65 hover:opacity-100"
-                        : "opacity-40"
+                        ? "border-transparent bg-transparent opacity-75 hover:bg-[var(--lighting-bg)]/60 hover:opacity-100"
+                        : "border-transparent bg-transparent opacity-45"
                   }`}
                 >
                   <span
-                    className={`flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full border-[1.5px] font-[var(--font-mono)] text-[0.75rem] ${
+                    className={`flex h-7 w-7 flex-none items-center justify-center rounded-full font-[var(--font-mono)] text-[0.76rem] font-semibold ${
                       isActive
-                        ? "border-[var(--rose)] bg-[var(--rose)] text-[#FBF9F5]"
-                        : "border-current text-[var(--lighting-ink)]"
+                        ? "bg-[var(--rose)] text-[#FBF9F5]"
+                        : "bg-[var(--line)] text-[var(--lighting-ink)]"
                     }`}
                   >
                     {item.step}
                   </span>
-                  <span>
-                    <strong className="block text-[0.9rem] text-[var(--lighting-ink)]">{item.title}</strong>
-                    <span className="block text-[0.78rem] text-[var(--lighting-ink-soft)]">{item.subtitle}</span>
+                  <span className="min-w-0">
+                    <strong className="block truncate text-[0.88rem] text-[var(--lighting-ink)]">{item.title}</strong>
+                    <span className="block truncate text-[0.76rem] text-[var(--lighting-ink-soft)]">
+                      {item.subtitle}
+                    </span>
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="bg-[var(--lighting-bg)] p-5 sm:p-8">
+          <div className="p-5 sm:p-8">
             {activeStep === 1 && (
               <div>
-                <p className="mb-2.5 block text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+                <p className="mb-3 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
                   Skin tone depth
                 </p>
                 <div className="mb-6 flex flex-wrap gap-2.5">
@@ -193,7 +211,7 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                   ))}
                 </div>
 
-                <p className="mb-2.5 block text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+                <p className="mb-3 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
                   Undertone
                 </p>
                 <div className="mb-6 flex flex-wrap gap-2.5">
@@ -216,11 +234,11 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                   </p>
                 )}
 
-                <div className="mt-4 flex justify-end">
+                <div className="mt-4 flex justify-end border-t border-[var(--line)] pt-4">
                   <button
                     type="button"
                     onClick={handleNextFromStep1}
-                    className="min-h-[44px] rounded-full bg-[var(--lighting-ink)] px-5 py-2.5 text-[0.86rem] font-semibold text-[var(--lighting-bg)]"
+                    className="min-h-[44px] rounded-full bg-[var(--rose)] px-6 py-2.5 text-[0.88rem] font-semibold text-[#FBF9F5] transition-colors hover:bg-[var(--rose-hover)]"
                   >
                     Next: skin type →
                   </button>
@@ -230,7 +248,7 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
 
             {activeStep === 2 && (
               <div>
-                <p className="mb-2.5 block text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+                <p className="mb-3 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
                   Skin type
                 </p>
                 <div className="mb-6 flex flex-wrap gap-2.5">
@@ -253,18 +271,18 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                   </p>
                 )}
 
-                <div className="mt-4 flex items-center justify-between gap-4">
+                <div className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--line)] pt-4">
                   <button
                     type="button"
                     onClick={() => handleGoToStep(1)}
-                    className="min-h-[44px] bg-transparent px-2 text-[0.86rem] text-[var(--lighting-ink-soft)] underline underline-offset-4 hover:text-[var(--lighting-ink)]"
+                    className="min-h-[44px] rounded-full border border-[var(--line)] bg-transparent px-5 py-2 text-[0.86rem] font-medium text-[var(--lighting-ink-soft)] hover:border-[var(--rose)] hover:text-[var(--lighting-ink)]"
                   >
-                    ← back
+                    ← Back
                   </button>
                   <button
                     type="button"
                     onClick={handleNextFromStep2}
-                    className="min-h-[44px] rounded-full bg-[var(--lighting-ink)] px-5 py-2.5 text-[0.86rem] font-semibold text-[var(--lighting-bg)]"
+                    className="min-h-[44px] rounded-full bg-[var(--rose)] px-6 py-2.5 text-[0.88rem] font-semibold text-[#FBF9F5] transition-colors hover:bg-[var(--rose-hover)]"
                   >
                     Next: what you use now →
                   </button>
@@ -274,7 +292,7 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
 
             {activeStep === 3 && (
               <div>
-                <p className="mb-2.5 block text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+                <p className="mb-3 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
                   Do you currently own a makeup product?
                 </p>
                 <div className="mb-6 flex flex-wrap gap-2.5">
@@ -303,7 +321,7 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
 
                 {ownsMakeup && (
                   <div>
-                    <p className="mb-2.5 block text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+                    <p className="mb-2.5 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
                       Brand currently using
                     </p>
                     <div className="mb-6 flex flex-wrap gap-2.5">
@@ -324,7 +342,7 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                       ))}
                     </div>
 
-                    <p className="mb-2.5 block text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+                    <p className="mb-2.5 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
                       Product from that brand
                     </p>
                     <div className="mb-6 flex flex-wrap gap-2.5">
@@ -347,7 +365,7 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
 
                     <label
                       htmlFor="currentShadeSelect"
-                      className="mb-2.5 block text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]"
+                      className="mb-2.5 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]"
                     >
                       Shade of that product
                     </label>
@@ -356,7 +374,7 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                       disabled={!currentBrand}
                       value={currentShade}
                       onChange={(event) => onUpdateMatcher({ currentShade: event.target.value })}
-                      className="mb-5 min-h-[44px] w-full rounded-full border border-[var(--line)] bg-[var(--lighting-card)] px-4 py-2.5 text-[0.88rem] text-[var(--lighting-ink)] disabled:opacity-50"
+                      className="mb-5 min-h-[44px] w-full max-w-[480px] rounded-full border border-[var(--line)] bg-[var(--lighting-card)] px-4 py-2.5 text-[0.88rem] text-[var(--lighting-ink)] disabled:opacity-50"
                     >
                       <option value="">{currentBrand ? "Select a shade..." : "Pick a brand first..."}</option>
                       {availableShades.map((shadeOption) => (
@@ -374,18 +392,18 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                   </p>
                 )}
 
-                <div className="mt-4 flex items-center justify-between gap-4">
+                <div className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--line)] pt-4">
                   <button
                     type="button"
                     onClick={() => handleGoToStep(2)}
-                    className="min-h-[44px] bg-transparent px-2 text-[0.86rem] text-[var(--lighting-ink-soft)] underline underline-offset-4 hover:text-[var(--lighting-ink)]"
+                    className="min-h-[44px] rounded-full border border-[var(--line)] bg-transparent px-5 py-2 text-[0.86rem] font-medium text-[var(--lighting-ink-soft)] hover:border-[var(--rose)] hover:text-[var(--lighting-ink)]"
                   >
-                    ← back
+                    ← Back
                   </button>
                   <button
                     type="button"
                     onClick={handleNextFromStep3}
-                    className="min-h-[44px] rounded-full bg-[var(--lighting-ink)] px-5 py-2.5 text-[0.86rem] font-semibold text-[var(--lighting-bg)]"
+                    className="min-h-[44px] rounded-full bg-[var(--rose)] px-6 py-2.5 text-[0.88rem] font-semibold text-[#FBF9F5] transition-colors hover:bg-[var(--rose-hover)]"
                   >
                     See my matches →
                   </button>
@@ -397,7 +415,7 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
               <div>
                 {matchedRow ? (
                   <>
-                    <p className="mb-2.5 block text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+                    <p className="mb-3 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
                       Matches for {tone} · {undertone}
                     </p>
                     <div className="mt-2 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -407,14 +425,14 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                     </div>
 
                     {matchedSkin && (
-                      <div className="mt-6 rounded bg-[var(--rose-soft)] px-4.5 py-4 text-[0.88rem] text-[var(--lighting-ink)]">
+                      <div className="mt-6 rounded-xl bg-[var(--rose-soft)] px-4.5 py-4 text-[0.88rem] text-[var(--lighting-ink)]">
                         <strong>{matchedSkin.key} skin:</strong> reach for a {matchedSkin.finish.toLowerCase()}. Closest
                         reference: {matchedSkin.example}.
                       </div>
                     )}
 
                     {(currentBrand || currentProduct || currentShade) && (
-                      <div className="mt-3 rounded bg-[var(--rose-soft)] px-4.5 py-4 text-[0.88rem] text-[var(--lighting-ink)]">
+                      <div className="mt-3 rounded-xl bg-[var(--rose-soft)] px-4.5 py-4 text-[0.88rem] text-[var(--lighting-ink)]">
                         Currently wearing{" "}
                         <strong>
                           {currentBrand || "an unspecified brand"}
@@ -431,13 +449,20 @@ export default function ShadeMatcher({ matcherState, onUpdateMatcher, activeStep
                   </p>
                 )}
 
-                <div className="mt-5 flex justify-start">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
                   <button
                     type="button"
                     onClick={() => handleGoToStep(3)}
-                    className="min-h-[44px] bg-transparent px-2 text-[0.86rem] text-[var(--lighting-ink-soft)] underline underline-offset-4 hover:text-[var(--lighting-ink)]"
+                    className="min-h-[44px] rounded-full border border-[var(--line)] bg-transparent px-5 py-2 text-[0.86rem] font-medium text-[var(--lighting-ink-soft)] hover:border-[var(--rose)] hover:text-[var(--lighting-ink)]"
                   >
-                    ← adjust what you use now
+                    ← Adjust inputs
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onOpenCompare}
+                    className="min-h-[44px] rounded-full bg-[var(--rose)] px-6 py-2.5 text-[0.88rem] font-semibold text-[#FBF9F5] transition-colors hover:bg-[var(--rose-hover)]"
+                  >
+                    Browse in matrix →
                   </button>
                 </div>
               </div>

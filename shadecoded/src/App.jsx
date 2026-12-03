@@ -87,7 +87,7 @@ export default function App() {
       <main>
         <Hero
           onStartMatching={() => scrollToSection("matcher")}
-          onBrowseMatrix={() => scrollToSection("compare")}
+          onBrowseMatrix={() => setIsCompareOpen(true)}
         />
 
         <ShadeMatcher
@@ -95,6 +95,7 @@ export default function App() {
           onUpdateMatcher={handleUpdateMatcher}
           activeStep={activeMatcherStep}
           onStepChange={setActiveMatcherStep}
+          onOpenCompare={() => setIsCompareOpen(true)}
         />
 
         <CompareOverlay
@@ -121,7 +122,7 @@ export default function App() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`fixed bottom-6 right-6 z-[60] flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[var(--lighting-ink)] text-lg text-[var(--lighting-bg)] transition-all duration-200 hover:-translate-y-0.5 ${
+        className={`fixed bottom-6 right-6 z-[60] flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[var(--rose)] text-lg font-bold text-[#FBF9F5] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--rose-hover)] ${
           showBackToTop ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >

@@ -45,46 +45,46 @@ export default function Hero({ onStartMatching, onBrowseMatrix }) {
   const currentPick = useMemo(() => DIAL_PICKS[activeIndex], [activeIndex]);
 
   return (
-    <section id="home" className="dotfield relative overflow-hidden py-14 sm:py-20">
+    <section id="home" className="dotfield relative overflow-hidden border-b border-[var(--line)] py-14 sm:py-20">
       <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-10 px-4 sm:px-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
-          <p className="font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.035em] text-[var(--rose)]">
+          <p className="font-[var(--font-mono)] text-[0.74rem] font-semibold uppercase tracking-[0.04em] text-[var(--rose)]">
             Cross-brand shade intelligence
           </p>
-          <h1 className="mt-3 font-[var(--font-serif)] text-[clamp(2.5rem,5vw,4.2rem)] font-semibold leading-[1.02]">
+          <h1 className="mt-3 font-[var(--font-serif)] text-[clamp(2.5rem,5vw,4.2rem)] font-bold leading-[1.04]">
             Your shade,
             <br />
             but make it <em className="font-medium italic text-[var(--rose)]">perfect.</em>
           </h1>
-          <p className="my-6 max-w-[46ch] text-[1.05rem] leading-relaxed text-[var(--lighting-ink-soft)]">
+          <p className="my-6 max-w-[48ch] text-[1.05rem] leading-relaxed text-[var(--lighting-ink-soft)]">
             Fifteen skin-tone rows, five formula houses, one lookup. Tell Shadecoded what you already wear, and we
             will find the closest reference everywhere else, tuned to your skin type and lighting.
           </p>
-          <div className="flex flex-wrap gap-3.5">
+          <div className="flex flex-wrap gap-3">
             <button
               type="button"
               onClick={onStartMatching}
-              className="min-h-[44px] rounded-full bg-[var(--rose)] px-6 py-3 text-[0.95rem] font-semibold text-[#FBF9F5] transition-transform hover:-translate-y-0.5 hover:brightness-95"
+              className="min-h-[48px] rounded-full bg-[var(--rose)] px-6 py-3 text-[0.95rem] font-semibold text-[#FBF9F5] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--rose-hover)]"
             >
               Start matching
             </button>
             <button
               type="button"
               onClick={onBrowseMatrix}
-              className="min-h-[44px] rounded-full border border-[var(--lighting-ink)] bg-transparent px-6 py-3 text-[0.95rem] font-semibold text-[var(--lighting-ink)] transition-colors hover:border-[var(--rose)] hover:text-[var(--rose)]"
+              className="min-h-[48px] rounded-full border border-[var(--lighting-ink)] bg-transparent px-6 py-3 text-[0.95rem] font-semibold text-[var(--lighting-ink)] transition-colors hover:border-[var(--rose)] hover:text-[var(--rose)]"
             >
               Browse the matrix
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-3.5">
           <div
             ref={dialRef}
-            className="relative flex aspect-square w-[min(82vw,310px)] items-center justify-center rounded-full border border-[var(--line)] bg-[var(--lighting-card)] sm:w-[min(100%,400px)]"
+            className="relative flex aspect-square w-[min(82vw,310px)] items-center justify-center rounded-full border border-[var(--line)] bg-[var(--lighting-card)] shadow-[0_10px_30px_rgba(0,0,0,0.06)] sm:w-[min(100%,380px)]"
           >
             <div
-              className="pointer-events-none absolute inset-3.5 rounded-full border border-dashed border-[var(--line)]"
+              className="pointer-events-none absolute inset-4 rounded-full border border-dashed border-[var(--line)]"
               aria-hidden="true"
             />
             <div className="absolute inset-0">
@@ -102,7 +102,7 @@ export default function Hero({ onStartMatching, onBrowseMatrix }) {
                       backgroundColor: swatchColor(pick.row.tone, pick.row.undertone),
                       transform: `rotate(${angle}deg) translate(0, -${dialRadius}px) rotate(${-angle}deg)`,
                     }}
-                    className={`absolute left-1/2 top-1/2 -ml-4 -mt-4 h-8 w-8 rounded-full border-2 border-[var(--lighting-bg)] shadow-[0_2px_6px_rgba(26,26,26,0.18)] transition-transform sm:-ml-5 sm:-mt-5 sm:h-10 sm:w-10 ${
+                    className={`absolute left-1/2 top-1/2 -ml-4 -mt-4 h-8 w-8 rounded-full border-2 border-[var(--lighting-bg)] shadow-[0_3px_8px_rgba(26,26,26,0.18)] transition-transform sm:-ml-5 sm:-mt-5 sm:h-10 sm:w-10 ${
                       isSelected ? "ring-2 ring-[var(--rose)] ring-offset-2 ring-offset-[var(--lighting-card)]" : ""
                     }`}
                   />
@@ -110,11 +110,11 @@ export default function Hero({ onStartMatching, onBrowseMatrix }) {
               })}
             </div>
 
-            <div className="relative z-10 flex aspect-square w-[46%] flex-col items-center justify-center rounded-full border border-[var(--line)] bg-[var(--lighting-bg)] px-2 text-center">
-              <span className="font-[var(--font-mono)] text-[1.15rem] font-semibold sm:text-[1.4rem]">
+            <div className="relative z-10 flex aspect-square w-[46%] flex-col items-center justify-center rounded-full border border-[var(--line)] bg-[var(--lighting-bg)] px-2 text-center shadow-[0_4px_15px_rgba(0,0,0,0.06)]">
+              <span className="font-[var(--font-mono)] text-[1.15rem] font-bold sm:text-[1.45rem]">
                 {currentPick.row[currentPick.brand.key]}
               </span>
-              <span className="mt-1 max-w-[110px] text-[0.62rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)] sm:text-[0.68rem]">
+              <span className="mt-1 max-w-[110px] font-[var(--font-mono)] text-[0.62rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)] sm:text-[0.68rem]">
                 {currentPick.brand.label}
               </span>
             </div>

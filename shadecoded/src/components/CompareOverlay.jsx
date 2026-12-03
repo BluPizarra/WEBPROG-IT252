@@ -16,7 +16,7 @@ function VisualizerCard({ brand, row, lightingFilter }) {
   const color = swatchColor(row.tone, row.undertone);
 
   return (
-    <article className="min-w-0 rounded-lg border border-[var(--line)] bg-[var(--lighting-card)] p-4.5 shadow-[var(--shadow-card)]">
+    <article className="min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-4.5 shadow-[var(--shadow-card)]">
       <span
         className={`inline-block rounded-full px-2.5 py-1 text-[0.67rem] font-bold uppercase tracking-[0.015em] ${
           detail.isValue
@@ -29,7 +29,7 @@ function VisualizerCard({ brand, row, lightingFilter }) {
       <h5 className="mt-3 mb-1 text-[1rem] font-semibold">{brand.label}</h5>
       <div className="font-[var(--font-mono)] text-[0.82rem] text-[var(--lighting-ink-soft)]">{shade}</div>
       <div
-        className="my-4 flex h-[112px] items-center justify-center rounded border border-black/15 transition-all duration-200"
+        className="my-4 flex h-[92px] items-center justify-center rounded-lg border border-black/15 transition-all duration-300"
         style={{ backgroundColor: color, filter: lightingFilter }}
       >
         <span className="rounded-full bg-[#1A1A1A]/75 px-3 py-1.5 font-[var(--font-mono)] text-[0.7rem] font-medium text-white">
@@ -65,10 +65,13 @@ function SwatchCard({ item, isInTray, isTrayFull, onAddToTray, onTestInLight }) 
       onDragStart={(event) => {
         event.dataTransfer.setData("text/plain", item.id);
       }}
-      className="flex flex-col overflow-hidden rounded border border-[var(--line)] bg-[var(--lighting-card)] transition-transform"
+      className="flex flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--lighting-card)] p-3 transition-all hover:-translate-y-0.5 hover:border-[var(--rose)] hover:shadow-md"
     >
-      <div className="sample-hole relative flex h-16 items-center justify-center" style={{ backgroundColor: item.color }} />
-      <div className="flex flex-1 flex-col border-t border-[var(--line)] px-3.5 py-3">
+      <div
+        className="sample-hole relative mb-2.5 flex h-[70px] items-center justify-center rounded-lg border border-black/10"
+        style={{ backgroundColor: item.color }}
+      />
+      <div className="flex flex-1 flex-col">
         <div className="text-[0.68rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
           {item.brand.label}
         </div>
@@ -97,7 +100,7 @@ function SwatchCard({ item, isInTray, isTrayFull, onAddToTray, onTestInLight }) 
 
 function TrayCard({ item, onRemove }) {
   return (
-    <div className="rounded border border-[var(--line)] bg-[var(--lighting-bg)] p-3.5">
+    <div className="min-w-[215px] flex-none rounded-xl border border-[var(--line)] bg-[var(--lighting-bg)] p-3.5 shadow-xs">
       <div className="mb-2.5 flex items-center gap-2.5">
         <span
           className="h-[26px] w-[26px] flex-none rounded-full border border-[var(--line)]"
@@ -105,7 +108,7 @@ function TrayCard({ item, onRemove }) {
           aria-hidden="true"
         />
         <div className="min-w-0 flex-1">
-          <div className="text-[0.8rem] font-semibold leading-tight">{item.brand.label}</div>
+          <div className="truncate text-[0.8rem] font-semibold leading-tight">{item.brand.label}</div>
           <div className="font-[var(--font-mono)] text-[0.76rem] text-[var(--lighting-ink-soft)]">{item.shade}</div>
         </div>
         <button
@@ -234,13 +237,13 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
 
   return (
     <>
-      <section id="compare" className="dotfield border-t border-[var(--line)] py-14 sm:py-18">
+      <section id="compare" className="dotfield border-b border-[var(--line)] py-14 sm:py-18">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-7">
-          <div className="mb-10 max-w-[640px]">
-            <p className="font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.035em] text-[var(--rose)]">
+          <div className="mb-8 max-w-[680px]">
+            <span className="inline-block rounded-full bg-[var(--rose-subtle)] px-3 py-1 font-[var(--font-mono)] text-[0.72rem] font-semibold uppercase tracking-[0.03em] text-[var(--rose)]">
               Step 02: Browse
-            </p>
-            <h2 className="mt-2.5 font-[var(--font-serif)] text-[clamp(1.7rem,3vw,2.4rem)] font-semibold">
+            </span>
+            <h2 className="mt-2.5 font-[var(--font-serif)] text-[clamp(1.7rem,3vw,2.4rem)] font-bold">
               Compare brands side by side.
             </h2>
             <p className="mt-3 leading-relaxed text-[var(--lighting-ink-soft)]">
@@ -249,12 +252,12 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-5 rounded-[2px] border border-[var(--line)] bg-[var(--lighting-card)] p-6 shadow-[var(--shadow-card)]">
+          <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
             <div>
-              <p className="m-0 font-[var(--font-mono)] text-[0.85rem] text-[var(--rose)]">
+              <p className="m-0 font-[var(--font-mono)] text-[0.9rem] font-semibold text-[var(--rose)]">
                 75 shade-brand combinations across 5 formulas
               </p>
-              <p className="mt-1.5 max-w-[44ch] text-[0.88rem] text-[var(--lighting-ink-soft)]">
+              <p className="mt-1.5 max-w-[48ch] text-[0.88rem] leading-relaxed text-[var(--lighting-ink-soft)]">
                 Opens a dedicated full-screen view with filters and a persistent comparison tray, keeping browsing out of
                 the way of the rest of the page.
               </p>
@@ -263,7 +266,7 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
               ref={openerRef}
               type="button"
               onClick={onOpen}
-              className="min-h-[44px] rounded-full bg-[var(--rose)] px-6 py-3 text-[0.95rem] font-semibold text-[#FBF9F5] transition-transform hover:-translate-y-0.5 hover:brightness-95"
+              className="min-h-[48px] rounded-full bg-[var(--rose)] px-6 py-3 text-[0.95rem] font-semibold text-[#FBF9F5] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--rose-hover)]"
             >
               Browse &amp; Compare Products
             </button>
@@ -278,16 +281,19 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
           aria-labelledby="compareOverlayTitle"
           className="fixed inset-0 z-[200] flex flex-col bg-[var(--lighting-bg)] text-[var(--lighting-ink)]"
         >
-          <div className="flex flex-none items-center justify-between border-b border-[var(--line)] px-4 py-4 sm:px-7">
-            <h3 id="compareOverlayTitle" className="font-[var(--font-serif)] text-[1.2rem] font-semibold">
-              Browse &amp; compare
-            </h3>
+          <div className="flex flex-none items-center justify-between border-b border-[var(--line)] bg-[var(--lighting-card)] px-4 py-3.5 sm:px-7">
+            <div className="flex items-center gap-3">
+              <span className="reference-dots" aria-hidden="true" />
+              <h3 id="compareOverlayTitle" className="font-[var(--font-serif)] text-[1.25rem] font-bold">
+                Browse &amp; compare
+              </h3>
+            </div>
             <button
               ref={closeBtnRef}
               type="button"
               onClick={handleClose}
               aria-label="Close comparison view"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-transparent text-2xl leading-none text-[var(--lighting-ink)] hover:bg-[var(--lighting-card)]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-transparent text-2xl leading-none text-[var(--lighting-ink)] hover:bg-[var(--lighting-bg)]"
             >
               ×
             </button>
@@ -297,17 +303,17 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
             <div className="mx-auto max-w-[1180px] px-4 sm:px-7">
               <div
                 aria-labelledby="visualizerTitle"
-                className="mb-7 rounded border border-[var(--line)] bg-[var(--lighting-card)] p-4 sm:p-7"
+                className="mb-8 rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-5 shadow-[var(--shadow-card)] sm:p-7"
               >
                 <div className="mb-5 flex flex-col justify-between gap-5 border-b border-[var(--line)] pb-5 md:flex-row md:items-end">
                   <div>
-                    <p className="font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.035em] text-[var(--rose)]">
+                    <span className="inline-block rounded-full bg-[var(--rose-subtle)] px-3 py-1 font-[var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.03em] text-[var(--rose)]">
                       Lighting simulation engine
-                    </p>
-                    <h4 id="visualizerTitle" className="mt-2 font-[var(--font-sans)] text-[1.15rem] font-semibold">
+                    </span>
+                    <h4 id="visualizerTitle" className="mt-2 font-[var(--font-serif)] text-[1.25rem] font-bold">
                       {activeLighting.label} ({activeLighting.temperature}): {activeLighting.title}
                     </h4>
-                    <p className="mt-1.5 max-w-[68ch] text-[0.82rem] text-[var(--lighting-ink-soft)]">
+                    <p className="mt-1.5 max-w-[68ch] text-[0.84rem] text-[var(--lighting-ink-soft)]">
                       {activeLighting.note}
                     </p>
                   </div>
@@ -316,14 +322,27 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
                     <label htmlFor="visualizerSearch" className="sr-only">
                       Search foundation shades
                     </label>
-                    <input
-                      id="visualizerSearch"
-                      type="search"
-                      value={visualizerSearch}
-                      onChange={(event) => setVisualizerSearch(event.target.value)}
-                      placeholder="Search brand, shade, tone..."
-                      className="min-h-[44px] w-full rounded-full border border-[var(--line)] bg-[var(--lighting-bg)] px-4 py-2 text-[0.82rem] text-[var(--lighting-ink)] placeholder:text-[var(--lighting-ink-soft)]"
-                    />
+                    <div className="flex min-h-[44px] items-center rounded-full border border-[var(--line)] bg-[var(--lighting-bg)] px-3.5 focus-within:border-[var(--rose)]">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        className="mr-2 h-4 w-4 flex-none fill-none stroke-[var(--lighting-ink-soft)]"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                      </svg>
+                      <input
+                        id="visualizerSearch"
+                        type="search"
+                        value={visualizerSearch}
+                        onChange={(event) => setVisualizerSearch(event.target.value)}
+                        placeholder="Search brand, shade, tone..."
+                        className="w-full border-0 bg-transparent py-2 text-[0.84rem] text-[var(--lighting-ink)] placeholder:text-[var(--lighting-ink-soft)] focus:outline-none"
+                      />
+                    </div>
                     <label htmlFor="visualizerFoundation" className="sr-only">
                       Choose a foundation shade row to test
                     </label>
@@ -331,7 +350,7 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
                       id="visualizerFoundation"
                       value={selectedVisualizerItem.id}
                       onChange={(event) => setSelectedVisualizerId(event.target.value)}
-                      className="min-h-[44px] w-full rounded-full border border-[var(--line)] bg-[var(--lighting-bg)] px-3.5 py-2 text-[0.86rem] text-[var(--lighting-ink)]"
+                      className="min-h-[44px] w-full rounded-full border border-[var(--line)] bg-[var(--lighting-bg)] px-4 py-2 text-[0.86rem] text-[var(--lighting-ink)]"
                     >
                       {visualizerMatches.length > 0 ? (
                         visualizerMatches.map((item) => (
@@ -371,7 +390,7 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
 
                 <div
                   aria-live="polite"
-                  className="grid grid-cols-1 gap-4.5 rounded-lg border border-[var(--line)] bg-[var(--lighting-bg)] p-4 sm:p-6 md:grid-cols-3"
+                  className="grid grid-cols-1 gap-4 rounded-xl border border-[var(--line)] bg-[var(--lighting-bg)] p-4 sm:p-5 md:grid-cols-3"
                 >
                   {VISUALIZER_BRANDS.map((brand) => (
                     <VisualizerCard
@@ -384,16 +403,19 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
                 </div>
               </div>
 
-              <div className="mb-6 flex flex-wrap gap-3">
+              <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-end">
                 <div>
-                  <label htmlFor="filterTone" className="sr-only">
-                    Filter by skin tone
+                  <label
+                    htmlFor="filterTone"
+                    className="mb-1.5 block font-[var(--font-mono)] text-[0.72rem] uppercase text-[var(--lighting-ink-soft)]"
+                  >
+                    Tone depth
                   </label>
                   <select
                     id="filterTone"
                     value={filterTone}
                     onChange={(event) => setFilterTone(event.target.value)}
-                    className="min-h-[44px] rounded-full border border-[var(--line)] bg-[var(--lighting-card)] px-4 py-2 text-[0.86rem] text-[var(--lighting-ink)]"
+                    className="min-h-[44px] w-full rounded-full border border-[var(--line)] bg-[var(--lighting-card)] px-4 py-2 text-[0.86rem] text-[var(--lighting-ink)] lg:w-auto"
                   >
                     <option value="">All tones</option>
                     {TONES.map((toneOption) => (
@@ -405,14 +427,17 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
                 </div>
 
                 <div>
-                  <label htmlFor="filterUndertone" className="sr-only">
-                    Filter by undertone
+                  <label
+                    htmlFor="filterUndertone"
+                    className="mb-1.5 block font-[var(--font-mono)] text-[0.72rem] uppercase text-[var(--lighting-ink-soft)]"
+                  >
+                    Undertone
                   </label>
                   <select
                     id="filterUndertone"
                     value={filterUndertone}
                     onChange={(event) => setFilterUndertone(event.target.value)}
-                    className="min-h-[44px] rounded-full border border-[var(--line)] bg-[var(--lighting-card)] px-4 py-2 text-[0.86rem] text-[var(--lighting-ink)]"
+                    className="min-h-[44px] w-full rounded-full border border-[var(--line)] bg-[var(--lighting-card)] px-4 py-2 text-[0.86rem] text-[var(--lighting-ink)] lg:w-auto"
                   >
                     <option value="">All undertones</option>
                     {UNDERTONES.map((uOption) => (
@@ -424,14 +449,17 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
                 </div>
 
                 <div>
-                  <label htmlFor="filterBrand" className="sr-only">
-                    Filter by brand
+                  <label
+                    htmlFor="filterBrand"
+                    className="mb-1.5 block font-[var(--font-mono)] text-[0.72rem] uppercase text-[var(--lighting-ink-soft)]"
+                  >
+                    Brand
                   </label>
                   <select
                     id="filterBrand"
                     value={filterBrand}
                     onChange={(event) => setFilterBrand(event.target.value)}
-                    className="min-h-[44px] rounded-full border border-[var(--line)] bg-[var(--lighting-card)] px-4 py-2 text-[0.86rem] text-[var(--lighting-ink)]"
+                    className="min-h-[44px] w-full rounded-full border border-[var(--line)] bg-[var(--lighting-card)] px-4 py-2 text-[0.86rem] text-[var(--lighting-ink)] lg:w-auto"
                   >
                     <option value="">All brands</option>
                     {BRANDS.map((brandOption) => (
@@ -458,7 +486,7 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
               </div>
 
               {filteredSwatches.length > 0 ? (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                   {filteredSwatches.map((item) => (
                     <SwatchCard
                       key={item.id}
@@ -474,7 +502,7 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
                   ))}
                 </div>
               ) : (
-                <div className="rounded border border-[var(--line)] bg-[var(--lighting-card)] p-6 text-center text-[0.9rem] text-[var(--lighting-ink-soft)]">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--lighting-card)] p-6 text-center text-[0.9rem] text-[var(--lighting-ink-soft)]">
                   No foundation swatches match the current tone, undertone, and brand filters. Clear a filter above to
                   view shades again.
                 </div>
@@ -482,11 +510,27 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
             </div>
           </div>
 
-          <div className="max-h-[36vh] flex-none overflow-y-auto border-t border-[var(--line)] bg-[var(--lighting-card)] py-4">
+          <div className="max-h-[36vh] flex-none overflow-y-auto border-t border-[var(--line)] bg-[var(--lighting-card)] py-3.5 shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
             <div className="mx-auto max-w-[1180px] px-4 sm:px-7">
-              <p className="mb-2.5 text-[0.78rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
-                Comparison tray ({trayItems.length}/6)
-              </p>
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 className="m-0 font-[var(--font-serif)] text-[0.98rem] font-bold">
+                    Comparison Tray ({trayItems.length}/6)
+                  </h4>
+                  <p className="m-0 text-[0.76rem] text-[var(--lighting-ink-soft)]">
+                    Drag or add swatches above to compare up to 6 shades, ingredients included.
+                  </p>
+                </div>
+                {trayItems.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setTrayIds([])}
+                    className="min-h-[36px] rounded-full border border-[var(--line)] bg-[var(--lighting-bg)] px-3.5 py-1 text-[0.76rem] font-semibold text-[var(--lighting-ink)] hover:border-[var(--rose)] hover:text-[var(--rose)]"
+                  >
+                    Clear Tray
+                  </button>
+                )}
+              </div>
               <div
                 onDragOver={(event) => {
                   event.preventDefault();
@@ -500,13 +544,15 @@ export default function CompareOverlay({ isOpen, onOpen, onClose, openerRef }) {
                   const droppedItem = catalog.find((item) => item.id === droppedId);
                   if (droppedItem) addToTray(droppedItem);
                 }}
-                className={`grid min-h-[70px] grid-cols-[repeat(auto-fit,minmax(230px,1fr))] items-start gap-3.5 rounded border border-dashed p-4 transition-colors ${
-                  isDragOver ? "border-[var(--rose)] bg-[var(--rose-soft)]" : "border-[var(--line)]"
+                className={`flex min-h-[96px] items-stretch gap-3 overflow-x-auto rounded-xl border-2 border-dashed p-3 transition-colors ${
+                  isDragOver
+                    ? "border-[var(--rose)] bg-[var(--rose-subtle)]"
+                    : "border-[var(--line)] bg-[var(--lighting-bg)]"
                 }`}
               >
                 {trayItems.length === 0 ? (
-                  <span className="col-span-full text-[0.85rem] text-[var(--lighting-ink-soft)]">
-                    Drag swatches here or select Add to tray above to compare up to 6 shades with ingredients.
+                  <span className="m-auto text-[0.84rem] text-[var(--lighting-ink-soft)]">
+                    Drag swatches here or select Add to tray above to compare up to 6 shades.
                   </span>
                 ) : (
                   trayItems.map((item) => <TrayCard key={item.id} item={item} onRemove={removeFromTray} />)

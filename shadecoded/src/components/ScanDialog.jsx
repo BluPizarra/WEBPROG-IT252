@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { findRow } from "../data/shadecodedData";
+import { findRow, swatchColor } from "../data/shadecodedData";
 
 export default function ScanDialog({ isOpen, onClose, onApplyMatch, returnFocusRef }) {
   const dialogRef = useRef(null);
@@ -140,14 +140,14 @@ export default function ScanDialog({ isOpen, onClose, onApplyMatch, returnFocusR
           onClose();
         }
       }}
-      className="m-auto w-[min(92vw,620px)] rounded border border-[var(--line)] bg-[var(--lighting-bg)] p-0 text-[var(--lighting-ink)] shadow-[0_18px_60px_rgba(26,26,26,0.22)]"
+      className="m-auto w-[min(92vw,680px)] overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--lighting-bg)] p-0 text-[var(--lighting-ink)] shadow-[0_24px_64px_rgba(26,26,26,0.24)]"
     >
       <div className="flex items-start justify-between gap-5 border-b border-[var(--line)] px-6 pb-4 pt-6">
         <div>
-          <p className="font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.035em] text-[var(--rose)]">
+          <span className="inline-block rounded-full bg-[var(--rose-subtle)] px-3 py-1 font-[var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.03em] text-[var(--rose)]">
             Photo shade scan
-          </p>
-          <h2 id="scanDialogTitle" className="mt-2 font-[var(--font-serif)] text-[1.55rem] font-semibold">
+          </span>
+          <h2 id="scanDialogTitle" className="mt-2 font-[var(--font-serif)] text-[1.6rem] font-bold">
             Find your closest shade
           </h2>
         </div>
@@ -162,13 +162,31 @@ export default function ScanDialog({ isOpen, onClose, onApplyMatch, returnFocusR
       </div>
 
       <div className="px-6 pb-6 pt-5">
+        <div className="mb-4 flex items-start gap-3 rounded-xl border border-[var(--line)] bg-[var(--lighting-card)] p-3.5 text-[0.84rem] text-[var(--lighting-ink-soft)]">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="mt-0.5 h-4 w-4 flex-none fill-none stroke-[var(--rose)]"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4M12 8h.01" />
+          </svg>
+          <span>
+            Use natural daylight when possible. Your photo is analyzed locally in this browser via HTML5 Canvas pixel
+            sampling and is never uploaded.
+          </span>
+        </div>
+
         <label
           htmlFor="scanUpload"
-          className="flex flex-col gap-2 rounded border border-dashed border-[var(--rose)] bg-[var(--lighting-card)] p-4.5"
+          className="flex flex-col items-center gap-2 rounded-xl border-2 border-dashed border-[var(--rose)] bg-[var(--lighting-card)] p-5 text-center"
         >
           <strong className="text-[0.95rem]">Upload a well-lit face or jawline photo</strong>
-          <span className="text-[0.84rem] text-[var(--lighting-ink-soft)]">
-            Use natural light when possible. Your image stays in this browser.
+          <span className="text-[0.82rem] text-[var(--lighting-ink-soft)]">
+            Select a JPG, PNG, or WebP image from your device
           </span>
           <input
             ref={uploadInputRef}
@@ -176,7 +194,7 @@ export default function ScanDialog({ isOpen, onClose, onApplyMatch, returnFocusR
             type="file"
             accept="image/*"
             onChange={handleFileChange}
-            className="mt-1 text-[0.9rem] file:mr-3 file:min-h-[36px] file:rounded-full file:border file:border-[var(--line)] file:bg-[var(--lighting-bg)] file:px-3.5 file:py-1 file:text-[0.82rem] file:font-semibold file:text-[var(--lighting-ink)]"
+            className="mt-1.5 text-[0.88rem] file:mr-3 file:min-h-[38px] file:rounded-full file:border file:border-[var(--line)] file:bg-[var(--lighting-bg)] file:px-4 file:py-1 file:text-[0.82rem] file:font-semibold file:text-[var(--lighting-ink)]"
           />
         </label>
 
@@ -188,13 +206,13 @@ export default function ScanDialog({ isOpen, onClose, onApplyMatch, returnFocusR
             alt="Uploaded skin photo preview"
             onLoad={handleImageLoad}
             onError={handleImageError}
-            className="mt-4 block max-h-[300px] w-full rounded border border-[var(--line)] bg-[var(--lighting-card)] object-contain"
+            className="mx-auto mt-4 block max-h-[260px] w-full rounded-xl border border-[var(--line)] bg-[var(--lighting-card)] object-contain"
           />
         )}
 
         <div
           aria-live="polite"
-          className="mt-4 rounded border border-[var(--line)] bg-[var(--lighting-card)] p-4 text-[0.92rem]"
+          className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--lighting-card)] p-4 text-[0.92rem]"
         >
           {isAnalyzing && <p className="m-0 text-[var(--lighting-ink-soft)]">Analyzing center skin tone sample...</p>}
           {!isAnalyzing && errorMessage && (
@@ -203,32 +221,40 @@ export default function ScanDialog({ isOpen, onClose, onApplyMatch, returnFocusR
             </p>
           )}
           {!isAnalyzing && !errorMessage && scanMatch && (
-            <div>
-              <strong className="mb-1 block font-[var(--font-serif)] text-[1.25rem]">
-                {scanMatch.tone} · {scanMatch.undertone}
-              </strong>
-              <span className="text-[var(--lighting-ink-soft)]">
-                Closest reference: MAC {scanMatch.row?.mac} · Fenty {scanMatch.row?.fenty}
-              </span>
+            <div className="flex items-center gap-3.5">
+              <div
+                aria-hidden="true"
+                className="h-11 w-11 flex-none rounded-full border border-[var(--line)]"
+                style={{ backgroundColor: swatchColor(scanMatch.tone, scanMatch.undertone) }}
+              />
+              <div>
+                <strong className="mb-0.5 block font-[var(--font-serif)] text-[1.25rem]">
+                  {scanMatch.tone} · {scanMatch.undertone}
+                </strong>
+                <span className="text-[0.84rem] text-[var(--lighting-ink-soft)]">
+                  Closest reference: MAC {scanMatch.row?.mac} · Fenty {scanMatch.row?.fenty} · NARS{" "}
+                  {scanMatch.row?.nars}
+                </span>
+              </div>
             </div>
           )}
           {!isAnalyzing && !errorMessage && !scanMatch && (
             <p className="m-0 text-[var(--lighting-ink-soft)]">
-              Upload a photo to estimate your tone and undertone.
+              Upload a photo above to estimate your tone depth and undertone.
             </p>
           )}
         </div>
 
-        <p className="mt-3 text-[0.82rem] leading-relaxed text-[var(--lighting-ink-soft)]">
-          This is a visual estimate, not a medical or colorimetry measurement. Check the result against your jawline
-          before buying.
+        <p className="mt-3 text-[0.8rem] leading-relaxed text-[var(--lighting-ink-soft)]">
+          This is a computational visual estimate, not a colorimetry measurement. Check the result against your jawline
+          before purchasing.
         </p>
 
-        <div className="mt-5 flex flex-wrap justify-end gap-2.5">
+        <div className="mt-5 flex flex-wrap justify-end gap-2.5 border-t border-[var(--line)] pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded-full border border-[var(--lighting-ink)] bg-transparent px-5 py-2.5 text-[0.9rem] font-semibold text-[var(--lighting-ink)] hover:border-[var(--rose)] hover:text-[var(--rose)]"
+            className="min-h-[44px] rounded-full border border-[var(--lighting-ink)] bg-transparent px-5 py-2.5 text-[0.88rem] font-semibold text-[var(--lighting-ink)] hover:border-[var(--rose)] hover:text-[var(--rose)]"
           >
             Cancel
           </button>
@@ -236,7 +262,7 @@ export default function ScanDialog({ isOpen, onClose, onApplyMatch, returnFocusR
             type="button"
             disabled={!scanMatch || isAnalyzing}
             onClick={() => scanMatch && onApplyMatch(scanMatch.tone, scanMatch.undertone)}
-            className="min-h-[44px] rounded-full bg-[var(--rose)] px-6 py-2.5 text-[0.9rem] font-semibold text-[#FBF9F5] transition-colors hover:brightness-95 disabled:opacity-45"
+            className="min-h-[44px] rounded-full bg-[var(--rose)] px-6 py-2.5 text-[0.88rem] font-semibold text-[#FBF9F5] transition-colors hover:bg-[var(--rose-hover)] disabled:opacity-45"
           >
             Use this match
           </button>
