@@ -145,34 +145,61 @@ export default function IngredientChecker() {
             </div>
           )}
 
-          <div className="mt-5">
+          <div className="mt-5 grid gap-2.5">
             {selectedIngredients.length === 0 ? (
               <p className="m-0 text-[0.88rem] text-[var(--lighting-ink-soft)]">
-                No ingredients selected yet. Open the selector above to inspect formulation flags.
+                Select one or more ingredients above to check for known sensitivity or safety notes.
               </p>
             ) : (
               selectedIngredients.map((term) => {
                 const isWarn = WARN_WORDS.some((word) => term.includes(word));
                 return (
-                  <div key={term} className="flex items-start gap-3 border-t border-[var(--line)] py-3.5">
-                    <span
-                      aria-hidden="true"
-                      className={`mt-1.5 h-2.5 w-2.5 flex-none rounded-full ${
-                        isWarn ? "bg-[var(--rose)]" : "bg-[var(--ok-dot)]"
-                      }`}
-                    />
+                  <div
+                    key={term}
+                    className={`flex items-start gap-3 rounded-xl border p-3.5 ${
+                      isWarn
+                        ? "border-[var(--warn-border)] bg-[var(--warn-bg)]"
+                        : "border-[var(--ok-border)] bg-[var(--ok-bg)]"
+                    }`}
+                  >
+                    {isWarn ? (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        className="mt-0.5 h-5 w-5 flex-none fill-none stroke-[var(--rose)]"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                      </svg>
+                    ) : (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        className="mt-0.5 h-5 w-5 flex-none fill-none stroke-[var(--ok-dot)]"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="m9 12 2 2 4-4" />
+                      </svg>
+                    )}
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <strong className="text-[0.94rem]">{formatLabel(term)}</strong>
+                        <strong className="text-[0.94rem] text-[var(--lighting-ink)]">{formatLabel(term)}</strong>
                         <span
-                          className={`font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.03em] ${
+                          className={`font-[var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[0.03em] ${
                             isWarn ? "text-[var(--rose)]" : "text-[var(--ok-dot)]"
                           }`}
                         >
                           {isWarn ? "Watch flag" : "Well tolerated"}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[0.86rem] text-[var(--lighting-ink-soft)]">{WATCHLIST[term]}</p>
+                      <p className="mt-0.5 text-[0.86rem] text-[var(--lighting-ink)]">{WATCHLIST[term]}</p>
                     </div>
                   </div>
                 );

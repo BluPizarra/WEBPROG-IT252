@@ -37,28 +37,26 @@ function ChipButton({ label, isSelected, onClick }) {
 
 function BrandMatchCard({ brand, row }) {
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-[var(--line)] bg-[var(--lighting-bg)] p-4 shadow-[var(--shadow-card)]">
+    <div className="flex flex-col items-center rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-4 text-center shadow-[var(--shadow-card)]">
       <img
         src={brand.image}
         alt={`${brand.label} foundation product`}
         width={300}
-        height={150}
+        height={140}
         loading="lazy"
-        className="h-[150px] w-full rounded-lg border border-[var(--line)] bg-[var(--lighting-card)] object-cover"
+        className="mb-3 h-[140px] w-full rounded-xl border border-[var(--line)] bg-[var(--lighting-bg)] object-cover"
       />
-      <div className="mt-1 flex items-center gap-2.5">
-        <div
-          className="h-[30px] w-[30px] flex-none rounded-full border border-[var(--line)]"
-          style={{ backgroundColor: swatchColor(row.tone, row.undertone) }}
-          aria-hidden="true"
-        />
-        <span className="text-[0.72rem] font-semibold uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
-          {brand.label}
-        </span>
-      </div>
-      <span className="font-[var(--font-mono)] text-[0.95rem] font-semibold text-[var(--lighting-ink)]">
-        {row[brand.key]}
+      <div
+        className="mb-2 h-8 w-8 flex-none rounded-full border border-[var(--line)]"
+        style={{ backgroundColor: swatchColor(row.tone, row.undertone) }}
+        aria-hidden="true"
+      />
+      <span className="mb-1 block font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.02em] text-[var(--lighting-ink-soft)]">
+        {brand.label}
       </span>
+      <strong className="font-[var(--font-mono)] text-[0.95rem] font-semibold text-[var(--lighting-ink)]">
+        {row[brand.key]}
+      </strong>
     </div>
   );
 }
@@ -415,31 +413,63 @@ export default function ShadeMatcher({
               <div>
                 {matchedRow ? (
                   <>
-                    <p className="mb-3 block font-[var(--font-mono)] text-[0.8rem] uppercase tracking-[0.03em] text-[var(--lighting-ink-soft)]">
-                      Matches for {tone} · {undertone}
-                    </p>
-                    <div className="mt-2 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mb-5">
+                      <span className="inline-block rounded-full bg-[var(--rose-subtle)] px-3 py-1 font-[var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.03em] text-[var(--rose)]">
+                        Match Verified
+                      </span>
+                      <h3 className="mt-1.5 font-[var(--font-serif)] text-[1.45rem] font-bold">
+                        Cross-Brand Matches for {tone} · {undertone}
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-5">
                       {BRANDS.map((brand) => (
                         <BrandMatchCard key={brand.key} brand={brand} row={matchedRow} />
                       ))}
                     </div>
 
                     {matchedSkin && (
-                      <div className="mt-6 rounded-xl bg-[var(--rose-soft)] px-4.5 py-4 text-[0.88rem] text-[var(--lighting-ink)]">
-                        <strong>{matchedSkin.key} skin:</strong> reach for a {matchedSkin.finish.toLowerCase()}. Closest
-                        reference: {matchedSkin.example}.
+                      <div className="mt-6 flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] px-4.5 py-3.5 text-[0.88rem] text-[var(--lighting-ink)]">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          className="h-5 w-5 flex-none fill-none stroke-[var(--rose)]"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                        </svg>
+                        <div>
+                          <strong>{matchedSkin.key} skin guidance:</strong> Reach for a{" "}
+                          <em>{matchedSkin.finish.toLowerCase()}</em>. Recommended formula:{" "}
+                          <strong>{matchedSkin.example}</strong>.
+                        </div>
                       </div>
                     )}
 
                     {(currentBrand || currentProduct || currentShade) && (
-                      <div className="mt-3 rounded-xl bg-[var(--rose-soft)] px-4.5 py-4 text-[0.88rem] text-[var(--lighting-ink)]">
-                        Currently wearing{" "}
-                        <strong>
-                          {currentBrand || "an unspecified brand"}
-                          {currentProduct ? ` · ${currentProduct}` : ""}
-                          {currentShade ? ` · ${currentShade}` : ""}
-                        </strong>
-                        .
+                      <div className="mt-3 flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] px-4.5 py-3.5 text-[0.88rem] text-[var(--lighting-ink)]">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          className="h-5 w-5 flex-none fill-none stroke-[var(--rose)]"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        <div>
+                          Anchored against your current product:{" "}
+                          <strong>
+                            {currentBrand || "Brand"}
+                            {currentProduct ? ` · ${currentProduct}` : ""}
+                            {currentShade ? ` · ${currentShade}` : ""}
+                          </strong>
+                          .
+                        </div>
                       </div>
                     )}
                   </>

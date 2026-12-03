@@ -5,35 +5,59 @@ function PollCard({ poll, onVote }) {
   const totalVotes = poll.options.reduce((sum, option) => sum + option.votes, 0);
 
   return (
-    <div className="rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-5.5 shadow-[var(--shadow-card)]">
-      <h3 className="mb-3.5 font-[var(--font-serif)] text-[1.1rem] font-semibold">{poll.question}</h3>
-      <div className="grid gap-2.5">
+    <div className="flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-5.5 shadow-[var(--shadow-card)]">
+      <h3 className="mb-4 font-[var(--font-serif)] text-[1.15rem] font-bold">{poll.question}</h3>
+      <div className="mb-4 grid gap-3">
         {poll.options.map((option) => {
           const pct = totalVotes > 0 ? Math.round((option.votes / totalVotes) * 100) : 0;
           return (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => onVote(poll.id, option.id)}
-              className="relative min-h-[44px] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--lighting-bg)] px-3.5 py-2.5 text-left text-[0.84rem] hover:border-[var(--rose)]"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 z-0 bg-[var(--rose-soft)] transition-[width] duration-300"
-                style={{ width: `${pct}%` }}
-              />
-              <span className="relative z-10 flex items-center justify-between gap-2">
+            <div key={option.id}>
+              <button
+                type="button"
+                onClick={() => onVote(poll.id, option.id)}
+                className="mb-1.5 flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--lighting-bg)] px-3.5 py-2 text-left text-[0.86rem] font-semibold text-[var(--lighting-ink)] transition-colors hover:border-[var(--rose)]"
+              >
                 <span>{option.label}</span>
-                <span className="font-[var(--font-mono)] text-[0.8rem] font-semibold">{pct}%</span>
-              </span>
-            </button>
+                <span className="rounded-full bg-[var(--lighting-card)] px-2.5 py-0.5 font-[var(--font-mono)] text-[0.78rem] text-[var(--lighting-ink)]">
+                  {pct}%
+                </span>
+              </button>
+              <div
+                role="progressbar"
+                aria-label={`${option.label} share`}
+                aria-valuenow={pct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--line)]"
+              >
+                <div
+                  className="h-full rounded-full bg-[var(--rose)] transition-[width] duration-300"
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+            </div>
           );
         })}
       </div>
-      <div className="mt-3 text-[0.76rem] text-[var(--lighting-ink-soft)]">
-        {totalVotes === 0
-          ? "0 votes so far. Tap an option to cast a vote."
-          : `${totalVotes} vote${totalVotes === 1 ? "" : "s"}`}
+      <div className="mt-auto flex items-center gap-2 border-t border-[var(--line)] pt-3 font-[var(--font-mono)] text-[0.76rem] text-[var(--lighting-ink-soft)]">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-4 w-4 flex-none fill-none stroke-current"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span>
+          {totalVotes === 0
+            ? "0 community votes (tap to vote)"
+            : `${totalVotes} community vote${totalVotes === 1 ? "" : "s"}`}
+        </span>
       </div>
     </div>
   );

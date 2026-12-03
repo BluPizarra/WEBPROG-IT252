@@ -1,36 +1,28 @@
 import { useState } from "react";
 import { STYLES } from "../data/shadecodedData";
 
-function RoutineStepButton({ stepNumber, name, isActive, isLast, onToggle }) {
+function RoutineStepPill({ stepNumber, name, isActive, onToggle }) {
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-pressed={isActive}
-      className={`relative min-h-[116px] flex-[0_0_150px] border border-[var(--line)] bg-[var(--lighting-card)] px-3 py-5 text-center transition-opacity first:rounded-l-xl last:rounded-r-xl ${
-        !isLast ? "border-r-0" : ""
-      } ${isActive ? "opacity-100" : "opacity-40"}`}
+      className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-3.5 py-2 text-[0.84rem] font-semibold transition-all ${
+        isActive
+          ? "border-[var(--rose)] bg-[var(--rose)] text-[#FBF9F5] shadow-xs hover:bg-[var(--rose-hover)]"
+          : "border-[var(--line)] bg-[var(--lighting-card)] text-[var(--lighting-ink-soft)] opacity-75 hover:border-[var(--rose)] hover:opacity-100"
+      }`}
     >
       <span
-        className={`mx-auto mb-3 flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-[var(--rose)] font-[var(--font-mono)] text-[0.72rem] ${
+        className={`flex h-6 w-6 flex-none items-center justify-center rounded-full font-[var(--font-mono)] text-[0.72rem] font-semibold ${
           isActive
-            ? "bg-[var(--rose)] text-[#FBF9F5]"
-            : "bg-transparent text-[var(--rose)]"
+            ? "bg-white text-[#984B40]"
+            : "bg-[var(--line)] text-[var(--lighting-ink)]"
         }`}
       >
         {stepNumber}
       </span>
-      <span className="block font-[var(--font-sans)] text-[0.88rem] font-semibold text-[var(--lighting-ink)]">
-        {name}
-      </span>
-      {!isLast && (
-        <span
-          aria-hidden="true"
-          className="absolute bottom-2 right-2 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border border-[var(--line)] bg-[var(--lighting-bg)] text-[0.7rem] text-[var(--rose)]"
-        >
-          →
-        </span>
-      )}
+      <span>{name}</span>
     </button>
   );
 }
@@ -93,23 +85,22 @@ export default function RoutineBuilder() {
         </div>
 
         <div
-          className="mt-1.5 flex overflow-x-auto pb-2"
+          className="mb-6 flex flex-wrap gap-2.5"
           role="group"
           aria-label={`${currentStyle.label} routine steps`}
         >
           {currentStyle.steps.map((stepName, index) => (
-            <RoutineStepButton
+            <RoutineStepPill
               key={`${currentStyle.key}-${stepName}`}
               stepNumber={index + 1}
               name={stepName}
               isActive={!disabledSteps[stepName]}
-              isLast={index === currentStyle.steps.length - 1}
               onToggle={() => toggleStep(stepName)}
             />
           ))}
         </div>
 
-        <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-4">
+        <div className="flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-[var(--lighting-card)] p-4">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -124,8 +115,8 @@ export default function RoutineBuilder() {
           </svg>
           <p className="m-0 text-[0.88rem] font-medium leading-relaxed text-[var(--lighting-ink)]">
             {activeSteps.length > 0
-              ? `${currentStyle.label} stack: ${activeSteps.join(" → ")}`
-              : "All steps removed. Tap any step above to add it back to your stack."}
+              ? `${currentStyle.label} stack (${activeSteps.length} steps): ${activeSteps.join(" → ")}`
+              : "Tap a step above to add it back to your routine stack."}
           </p>
         </div>
       </div>

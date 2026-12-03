@@ -157,20 +157,20 @@ export const STYLES = [
 ];
 
 export const WATCHLIST = {
-  fragrance: "Common irritant; can trigger sensitivity on reactive skin.",
+  fragrance: "Common irritant; can trigger sensitivity on reactive skin barriers.",
   parfum: "Same family as fragrance; check for reactions if skin is reactive.",
-  "alcohol denat": "Drying; can aggravate dehydrated or acne-prone skin barriers.",
-  "denatured alcohol": "Drying; can aggravate dehydrated or acne-prone skin barriers.",
+  "alcohol denat": "Drying alcohol; can aggravate dehydrated or acne-prone skin barriers.",
+  "denatured alcohol": "Drying alcohol; can aggravate dehydrated or acne-prone skin barriers.",
   "coconut oil": "Comedogenic for many; can clog pores on acne-prone skin.",
   "isopropyl myristate": "Known comedogenic ester; watch for breakouts.",
   talc: "Can feel heavy or grey-cast on deeper tones; otherwise low risk.",
   silicone: "Can sit on top of dry patches; worth patch-testing.",
-  dimethicone: "Silicone; generally non-comedogenic and blurs texture.",
-  "sd alcohol": "Drying alcohol type; a caution for sensitive or dry skin.",
-  "essential oil": "Fragrant plant extract; a common trigger for sensitive skin.",
-  niacinamide: "Generally well tolerated; supports barrier and tone.",
-  "hyaluronic acid": "Hydrating humectant; generally safe across skin types.",
-  glycerin: "Hydrating humectant; generally well tolerated.",
+  dimethicone: "Silicone; generally non-comedogenic, blurs texture and locks in moisture.",
+  "sd alcohol": "Drying alcohol type; caution for sensitive or dry skin.",
+  "essential oil": "Fragrant plant extract; common contact allergy trigger for reactive skin.",
+  niacinamide: "Generally well tolerated; supports barrier health, tone evenness, and oil balance.",
+  "hyaluronic acid": "Hydrating humectant; deeply plumps and holds water across all skin types.",
+  glycerin: "Hydrating humectant; universally well-tolerated classic skin moisturizer.",
 };
 
 export const WARN_WORDS = ["fragrance", "parfum", "alcohol", "coconut oil", "isopropyl myristate", "essential oil"];
